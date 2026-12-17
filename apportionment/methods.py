@@ -53,6 +53,7 @@ def compute(
         "equalproportions",
         "majorfractions",
         "greatestdivisors",
+        "imperiali_divisor_method" #// added by Julien
     ]:
         return divisor(filtered_votes, seats, method, fractions, parties, tiesallowed, verbose)
     else:
@@ -192,6 +193,10 @@ def divisor(
         if verbose:
             print("\nSainte Lague (Webster) method")
         divisors = 2 * np.arange(seats) + 1
+    elif method in ["imperiali_divisor_method"]: #// possibility added by Julien
+        if verbose:
+            print("\nImperiali Divisor method")
+        divisors = np.arange(seats) + 2
     elif method in ["modified_saintelague"]:
         if verbose:
             print("\nModified Sainte Lague (Webster) method")
